@@ -153,8 +153,8 @@ in
 
   # Configure DNS
   services.resolved.settings.Resolve = {
-    Domains = [ "mow" ];
-    FallbackDns = [ gatewayHost ];
+    DNS = [ gatewayHost ];
+    Domains = [ "~." ];
   };
 
   # Set your time zone.
