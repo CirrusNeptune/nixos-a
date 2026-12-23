@@ -37,6 +37,14 @@ let
     finalImageTag = "a";
     finalImageName = "localhost/musicassistant-a";
   };
+
+  ytdlpPotServerImage = pkgs.dockerTools.pullImage {
+    imageName = "ghcr.io/cirrusneptune/ytdlp-pot-server";
+    imageDigest = "sha256:009857f4fd6370546893c2c3010701f4cc39c1d2dcfd144c12ddf26638e1e22d";
+    sha256 = "sha256-wgmclHLkdlmCZ9938bYP/JifAZ2YhBhN4hYF6Wm+oQ8=";
+    finalImageTag = "a";
+    finalImageName = "localhost/ytdlp-pot-server-a";
+  };
 in {
   options.a.services.homeassistant = {
     enable = lib.mkEnableOption "Enable homeassistant service";
@@ -112,6 +120,17 @@ in {
           environment = {
             LOG_LEVEL = "info";
           };
+        };
+        ytdlp-pot-server = {
+          volumes = [
+            "/etc/timezone:/etc/timezone:ro"
+            "/etc/localtime:/etc/localtime:ro"
+          ];
+          imageFile = ytdlpPotServerImage;
+          image = "localhost/ytdlp-pot-server-a:a";
+          ports = [
+            "${cfg.host}:4416:4416"
+          ];
         };
       };
     };
