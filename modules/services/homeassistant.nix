@@ -29,6 +29,14 @@ let
     finalImageTag = "a";
     finalImageName = "localhost/esphome-a";
   };
+
+  maImage = pkgs.dockerTools.pullImage {
+    imageName = "ghcr.io/music-assistant/server";
+    imageDigest = "sha256:bc5fc89e943cd4821ee8af1c810a426c95121d9021cc4d8c7fd1105463bf84cc";
+    sha256 = "sha256-yajH5Xj6xTyvm3DoAdYarNe6u+oScmNCLCJLVIoz4Js=";
+    finalImageTag = "a";
+    finalImageName = "localhost/musicassistant-a";
+  };
 in {
   options.a.services.homeassistant = {
     enable = lib.mkEnableOption "Enable homeassistant service";
@@ -89,6 +97,20 @@ in {
           environment = {
             USERNAME = "puppy";
             PASSWORD = "bark";
+          };
+        };
+        musicassistant = {
+          volumes = [
+            "/var/music-assistant:/data"
+            "/b/multimedia/music:/media/music:ro"
+            "/etc/timezone:/etc/timezone:ro"
+            "/etc/localtime:/etc/localtime:ro"
+          ];
+          imageFile = maImage;
+          image = "localhost/musicassistant-a:a";
+          networks = [ "host" ];
+          environment = {
+            LOG_LEVEL = "info";
           };
         };
       };

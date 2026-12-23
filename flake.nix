@@ -64,9 +64,6 @@
                   (lib.cmakeBool "ENABLE_XSLT" false)
                 ];
               });
-              snapcast = prev.snapcast.overrideAttrs (finalAttrs: previousAttrs: {
-                patches = [ ./pipewire-idle-state-fix.patch ];
-              });
             })
           ];
 

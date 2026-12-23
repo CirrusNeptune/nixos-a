@@ -12,7 +12,7 @@ let
   lanHost = makeIpHost 2;
   hassHost = makeIpHost 3;
   kodiHost = makeIpHost 4;
-  snapcastHost = makeIpHost 5;
+  massHost = makeIpHost 5;
   makeIotHost = nodeId: "10.0.1.${toString nodeId}";
   iotGatewayHost = makeIotHost 1;
   iotHost = makeIotHost 2;
@@ -93,7 +93,7 @@ in
           (lanHost + "/24")
           (hassHost + "/24")
           (kodiHost + "/24")
-          (snapcastHost + "/24")
+          (massHost + "/24")
         ];
         routes = [
           # create default routes
@@ -141,10 +141,10 @@ in
         --to-destination ${kodiHost}:9191
       iptables -w -t nat -A nixos-nat-pre \
         -p tcp \
-        -d ${snapcastHost} \
+        -d ${massHost} \
         --dport 80 \
         -j DNAT \
-        --to-destination ${snapcastHost}:1780
+        --to-destination ${massHost}:8095
     '';
   };
 
@@ -336,53 +336,12 @@ in
     enable = true;
     users = {
       linuxdev = { devPackages = [ pkgs.linux ]; };
-      pipewiredev = { devPackages = [ pkgs.pkg-config pkgs.pipewire pkgs.snapcast ]; environment = { PIPEWIRE_RUNTIME_DIR = "/run/user/1000"; }; };
+      pipewiredev = { devPackages = [ pkgs.pkg-config pkgs.pipewire ]; environment = { PIPEWIRE_RUNTIME_DIR = "/run/user/1000"; }; };
     };
   };
 
   # Filter xpad events to clients of the active VT session
   a.extensions.xpad-console-filter.enable = true;
-
-  # Snapcast server
-  a.services.snapserver = {
-    enable = true;
-    settings = {
-      stream = {
-        port = 1704;
-        source = [
-          "pipewire://?name=TV Mirror&target=alsa_input.usb-0c76_USB_SPDIF_Receiver-00.iec958-stereo&capture_sink=false&auto_connect=true"
-          "pipewire://?name=Kodi Mirror&capture_sink=false&auto_connect=true"
-          "tcp://0.0.0.0:1781?name=Cirrus Work PC&mode=server"
-          "tcp://0.0.0.0:1782?name=Bjorn Lappy&mode=server"
-        ];
-        buffer = 200;
-        codec = "pcm";
-      };
-      http = {
-        enabled = true;
-      };
-      tcp = {
-        enabled = true;
-      };
-      server = {
-        user = "a";
-      };
-    };
-    openFirewall = true;
-  };
-
-  # Wireplumber extension for automatic snapcast linking
-  a.extensions.wireplumber-a.enable = true;
-
-  # Lore version control
-  a.services.loreserver = {
-    enable = true;
-    settings = {
-      immutable_store.local.path = "/b/lorestore";
-      mutable_store.local.path = "/b/lorestore";
-    };
-  };
-  systemd.services.loreserver.serviceConfig.ReadWritePaths = [ "/b/lorestore" ];
 
   # Copy the Nix:wqOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
