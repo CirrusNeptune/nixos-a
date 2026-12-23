@@ -24,8 +24,8 @@ let
 
   esphomeImage = pkgs.dockerTools.pullImage {
     imageName = "ghcr.io/esphome/esphome";
-    imageDigest = "sha256:c9583f3073d3708c0eb4f602aa0fbaa5a8caf32d313d0558728eb3b75f840304";
-    sha256 = "sha256-vFe0p0LOVeUmGRj7CySPZgSDY1/8QnmCao/D4OBOUkQ=";
+    imageDigest = "sha256:d44877f4c99d11ab34546d2b101e78b76a3e8c583fed2de17ea673edffaaf5ec";
+    sha256 = "sha256-ahgV254G4SqOLIRNF4i0lUm3w/8KnlHNyVLiwOPHSlA=";
     finalImageTag = "a";
     finalImageName = "localhost/esphome-a";
   };
