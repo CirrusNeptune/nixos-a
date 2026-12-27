@@ -16,16 +16,16 @@ let
 
   haImage = pkgs.dockerTools.pullImage {
     imageName = "ghcr.io/cirrusneptune/homeassistant-mowbark";
-    imageDigest = "sha256:35bdc9ed5dc2eb311fd42f236924126e5daaf17bbee7e91f92f5d83d708cefb0";
-    sha256 = "sha256-LSq5UhyOCucsDSVMhh8xcZKMLAeoq4ulH2yjPu9pkPk=";
+    imageDigest = "sha256:8c50f99082e8d3c85d701aba62364d292b1ed3d63ad8ce7612869a88751bea19";
+    sha256 = "sha256-wW6TLGI6oyHHQVdeyDYBOZDFVTxkxESpzSX2T8O8rtM=";
     finalImageTag = "a";
     finalImageName = "localhost/homeassistant-a";
   };
 
   esphomeImage = pkgs.dockerTools.pullImage {
     imageName = "ghcr.io/esphome/esphome";
-    imageDigest = "sha256:d44877f4c99d11ab34546d2b101e78b76a3e8c583fed2de17ea673edffaaf5ec";
-    sha256 = "sha256-ahgV254G4SqOLIRNF4i0lUm3w/8KnlHNyVLiwOPHSlA=";
+    imageDigest = "sha256:fdb7390acb8882e11648b96b1fb40c0dff3955ae49ff3c589e111bec717ca122";
+    sha256 = "sha256-ywNMyQLsTlDlf2j9vgwnKkkgSomiiTmVvya5vy5tpUs=";
     finalImageTag = "a";
     finalImageName = "localhost/esphome-a";
   };
@@ -39,9 +39,9 @@ let
   };
 
   ytdlpPotServerImage = pkgs.dockerTools.pullImage {
-    imageName = "ghcr.io/cirrusneptune/ytdlp-pot-server";
-    imageDigest = "sha256:009857f4fd6370546893c2c3010701f4cc39c1d2dcfd144c12ddf26638e1e22d";
-    sha256 = "sha256-wgmclHLkdlmCZ9938bYP/JifAZ2YhBhN4hYF6Wm+oQ8=";
+    imageName = "brainicism/bgutil-ytdlp-pot-provider";
+    imageDigest = "sha256:d7d34108b76e52c7d3b575fe9e797e4bf41c1b2a08f80c5292eff6f851ce8472";
+    sha256 = "sha256-FgaENP4bWqLMG3414ABETpL0Ez96Huk2a1n4ZU0SbqA=";
     finalImageTag = "a";
     finalImageName = "localhost/ytdlp-pot-server-a";
   };
@@ -95,9 +95,7 @@ in {
           ];
           imageFile = esphomeImage;
           image = "localhost/esphome-a:a";
-          ports = [
-            "${cfg.host}:6052:6052"
-          ];
+          networks = [ "host" ];
           extraOptions = [
             "--hostuser=homeassistant"
           ];
@@ -139,7 +137,7 @@ in {
     services.wyoming = {
       faster-whisper.servers = {
         hass-whisper = {
-          enable = true;
+          enable = false;
           uri = "tcp://0.0.0.0:10300";
           language = "en";
           model = "distil-small.en";
@@ -147,7 +145,7 @@ in {
       };
       piper.servers = {
         hass-piper = {
-          enable = true;
+          enable = false;
           voice = "en-us-ryan-medium";
           uri = "tcp://0.0.0.0:10200";
         };
