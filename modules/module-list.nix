@@ -1,6 +1,7 @@
 [
   ./extensions/jetbrains-ld.nix
   ./extensions/xpad-console-filter
+  ./extensions/vt-activate-noperm
   ./services/borgbackup.nix
   ./services/cec.nix
   ./services/homeassistant.nix

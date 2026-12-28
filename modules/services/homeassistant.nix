@@ -16,8 +16,8 @@ let
 
   haImage = pkgs.dockerTools.pullImage {
     imageName = "ghcr.io/cirrusneptune/homeassistant-mowbark";
-    imageDigest = "sha256:8c50f99082e8d3c85d701aba62364d292b1ed3d63ad8ce7612869a88751bea19";
-    sha256 = "sha256-wW6TLGI6oyHHQVdeyDYBOZDFVTxkxESpzSX2T8O8rtM=";
+    imageDigest = "sha256:0da689d1dbf6f0cd7fa8d47d96ebb6e368453fc877d8f8438b5101c785acf099";
+    sha256 = "sha256-bD1mx70OJxLUJ98YfWITRZcOko99CZy6l45rM/Ofmo8=";
     finalImageTag = "a";
     finalImageName = "localhost/homeassistant-a";
   };
@@ -70,8 +70,6 @@ in {
           ];
           imageFile = haImage;
           image = "localhost/homeassistant-a:a";
-          #image = "ghcr.io/cirrusneptune/homeassistant-mowbark:sha256-f8c8f7b4ff489822490aa40a5343e9772431b640069176da086e132a839d0c25";
-          #image = "localhost/hatest";
           ports = [
             "${cfg.host}:80:8123"
           ];
@@ -81,8 +79,6 @@ in {
             "--group-add=26"
             "--group-add=27"
             "--device-cgroup-rule=\"c *:* rw\""
-            "--cap-add=SYS_TTY_CONFIG"
-            "--cap-add=SETPCAP"
             "--dns=10.0.0.1"
           ];
           user = "homeassistant";
@@ -173,9 +169,6 @@ in {
       enable = false;
       address = "10.0.0.3";
     };
-
-    # Allow VT_ACTIVATE for switching tty
-    #systemd.services.podman-homeassistant.serviceConfig.AmbientCapabilities = [ "CAP_SYS_TTY_CONFIG" ];
 
     # udev rules for hardware
     services.udev.packages = [ tty0UdevRule zwaUdevRule ];

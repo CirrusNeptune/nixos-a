@@ -36,7 +36,7 @@ in {
         User = cfg.user;
         Group = "users";
         PAMName = "login";
-        TTYPath = /dev/tty3;
+        TTYPath = "/dev/tty3";
         TTYReset = "yes";
         TTYVHangup = "yes";
         TTYVTDisallocate = "yes";

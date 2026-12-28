@@ -1,0 +1,15 @@
+diff --git a/drivers/tty/vt/vt_ioctl.c b/drivers/tty/vt/vt_ioctl.c
+index 28993a3d0..038bb704a 100644
+--- a/drivers/tty/vt/vt_ioctl.c
++++ b/drivers/tty/vt/vt_ioctl.c
+@@ -825,8 +825,8 @@ int vt_ioctl(struct tty_struct *tty,
+ 	 * to preserve sanity).
+ 	 */
+ 	case VT_ACTIVATE:
+-		if (!perm)
+-			return -EPERM;
++		/*if (!perm)
++			return -EPERM;*/
+ 		if (arg == 0 || arg > MAX_NR_CONSOLES)
+ 			return -ENXIO;
+ 

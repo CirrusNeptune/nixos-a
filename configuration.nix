@@ -263,9 +263,9 @@ in
     gdb
     file
     claude-code
-    jetbrains.pycharm-oss
     flatpak-builder
     python3
+    mpv
   ];
 
   # Add docker containers
@@ -342,6 +342,9 @@ in
 
   # Filter xpad events to clients of the active VT session
   a.extensions.xpad-console-filter.enable = true;
+
+  # Do not require CAP_SYS_TTY_CONFIG for VT_ACTIVATE ioctl.
+  a.extensions.vt-activate-noperm.enable = true;
 
   # Copy the Nix:wqOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

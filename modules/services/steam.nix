@@ -42,7 +42,10 @@ in {
           enable = true;
         };
         extraPackages = [ pkgs.mangohud pkgs.gamemode ];
-        extraCompatPackages = [ pkgs.proton-mowbark pkgs.proton-ge-bin ];
+        extraCompatPackages = [
+          #pkgs.proton-mowbark
+          pkgs.proton-ge-bin
+        ];
       };
       programs.gamescope.capSysNice = true;
       programs.gamemode = {
