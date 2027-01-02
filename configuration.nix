@@ -99,8 +99,12 @@ in
           # create default routes
           { Gateway = gatewayHost; }
         ];
-        # make the routes on this interface a dependency for network-online.target
-        linkConfig.RequiredForOnline = "routable";
+        networkConfig.MulticastDNS = true;
+        linkConfig = {
+          # make the routes on this interface a dependency for network-online.target
+          RequiredForOnline = "routable";
+          Multicast = true;
+        };
         # IoT vlan
         vlan = [ "vlan-iot" ];
       };
@@ -308,6 +312,12 @@ in
         "server string" = "smbnix";
         "netbios name" = "smbnix";
         "security" = "user";
+        "fruit:aapl" = "yes";
+        "fruit:nfs_aces" = "no";
+        "fruit:copyfile" = "no";
+        "fruit:model" = "MacSamba";
+        "inherit permissions" = "yes";
+        "multicast dns register" = "yes";
       };
       "public" = {
         "path" = "/b/multimedia";
@@ -317,6 +327,18 @@ in
         "create mask" = "0644";
         "directory mask" = "0755";
         "comment" = "Multimedia samba share.";
+      };
+      "timemachine" = {
+        "vfs objects" = "catia fruit streams_xattr";
+        "fruit:time machine" = "yes";
+        "fruit:time machine max size" = "2T";
+        "comment" = "Time Machine Backup";
+        "path" = "/b/timemachine";
+        "available" = "yes";
+        "valid users" = "a";
+        "browseable" = "yes";
+        "guest ok" = "no";
+        "writable" = "yes";
       };
     };
   };
