@@ -111,6 +111,10 @@ in {
           imageFile = maImage;
           image = "localhost/musicassistant-a:a";
           networks = [ "host" ];
+          extraOptions = [
+            "--hostuser=homeassistant"
+          ];
+          user = "homeassistant";
           environment = {
             LOG_LEVEL = "info";
           };
@@ -125,6 +129,10 @@ in {
           ports = [
             "${cfg.host}:4416:4416"
           ];
+          extraOptions = [
+            "--hostuser=homeassistant"
+          ];
+          user = "homeassistant";
         };
       };
     };
